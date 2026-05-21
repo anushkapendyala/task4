@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Countdown Timer</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+      overflow:hidden;
+      color:white;
+      padding:20px;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:absolute;
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      filter:blur(100px);
+      z-index:-1;
+      animation: float 8s infinite alternate;
+    }
+
+    body::before{
+      background:#7c3aed;
+      top:-80px;
+      left:-80px;
+    }
+
+    body::after{
+      background:#06b6d4;
+      bottom:-80px;
+      right:-80px;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(0px);
+      }
+      to{
+        transform:translateY(40px);
+      }
+    }
+
+    .container{
+      width:100%;
+      max-width:1000px;
+      text-align:center;
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      padding:40px 30px;
+      border-radius:25px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .event-tag{
+      display:inline-block;
+      padding:8px 18px;
+      border-radius:50px;
+      background:rgba(255,255,255,0.12);
+      margin-bottom:20px;
+      font-size:14px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    h1{
+      font-size:3rem;
+      margin-bottom:10px;
+      background: linear-gradient(to right,#fff,#c4b5fd);
+      background-clip:text;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .subtitle{
+      color:#cbd5e1;
+      margin-bottom:35px;
+      font-size:1.1rem;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:20px;
+      padding:30px 15px;
+      transition:0.4s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform:translateY(-8px) scale(1.03);
+      box-shadow:0 10px 25px rgba(124,58,237,0.4);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:5px;
+      top:0;
+      left:0;
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    }
+
+    .number{
+      font-size:4rem;
+      font-weight:700;
+      margin-bottom:10px;
+      animation:pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse{
+      from{
+        transform:scale(1);
+      }
+      to{
+        transform:scale(1.05);
+      }
+    }
+
+    .label{
+      font-size:1rem;
+      color:#cbd5e1;
+      text-transform:uppercase;
+      letter-spacing:2px;
+    }
+
+    .footer{
+      margin-top:30px;
+      color:#94a3b8;
+      font-size:0.95rem;
+    }
+
+    @media(max-width:600px){
+
+      h1{
+        font-size:2rem;
+      }
+
+      .number{
+        font-size:3rem;
+      }
+
+      .container{
+        padding:30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="event-tag">Upcoming Event</div>
+
+    <h1>Tech Fest 2026</h1>
+
+    <p class="subtitle">
+      Countdown to the biggest innovation event 🚀
+    </p>
+
+    <div class="countdown">
+
+      <div class="card">
+        <div class="number" id="days">00</div>
+        <div class="label">Days</div>
+      </div>
+
+      <div class="card">
+        <div class="number" id="hours">00</div>
+        <div class="label">Hours</div>
+      </div>
+
+      <div class="card">
+        <div class="number" id="minutes">00</div>
+        <div class="label">Minutes</div>
+      </div>
+
+      <div class="card">
+        <div class="number" id="seconds">00</div>
+        <div class="label">Seconds</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Built with HTML, CSS & JavaScript
+    </div>
+
+  </div>
+
+  <script>
+
+    const targetDate = new Date("January 1, 2027 00:00:00").getTime();
+
+    function updateCountdown(){
+
+      const now = new Date().getTime();
+
+      const distance = targetDate - now;
+
+      // Time calculations
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+
+      const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
+      );
+
+      const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+      );
+
+      // Display values
+      document.getElementById("days").innerHTML =
+        String(days).padStart(2,"0");
+
+      document.getElementById("hours").innerHTML =
+        String(hours).padStart(2,"0");
+
+      document.getElementById("minutes").innerHTML =
+        String(minutes).padStart(2,"0");
+
+      document.getElementById("seconds").innerHTML =
+        String(seconds).padStart(2,"0");
+
+      // Event reached
+      if(distance < 0){
+
+        clearInterval(timer);
+
+        document.querySelector(".countdown").innerHTML = `
+          <div style="
+            grid-column:1/-1;
+            padding:30px;
+            font-size:2rem;
+            font-weight:bold;
+            color:#fff;
+          ">
+            🎉 The Event Has Started!
+          </div>
+        `;
+      }
+    }
+
+    const timer = setInterval(updateCountdown,1000);
+
+    updateCountdown();
+
+  </script>
+
+</body>
+</html>
